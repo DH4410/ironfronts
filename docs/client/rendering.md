@@ -89,14 +89,14 @@ Camera behavior includes wrapped horizontal pan, bounded vertical pan, cursor-an
 
 ## Graphics presets
 
-Backing scale is absolute relative to CSS pixels—not multiplied by device pixel ratio—and is clamped to `0.5..1.5`.
+Backing scale is absolute relative to CSS pixels—not multiplied by device pixel ratio—and is clamped to `0.5..1.5`. Terrain material sources are uploaded at 1024×1024 instead of 512×512 to retain more texture detail.
 
 | Preset | Render scale | Prop distance | Trees | Buildings | Furniture | Terrain LOD | Rain | Shader detail |
 |---|---:|---:|---:|---:|---|---:|---:|---:|
 | Low | 0.75 | 0.45 | 9,000 | 6,000 | Off | 0.85 | 0.35 | 0.12 |
 | Medium | 1.0 | 0.70 | 22,000 | 14,000 | Off | 0.82 | 0.60 | 0.40 |
-| High | 1.25 | 1.0 | 60,000 | 40,000 | On | 1.0 | 1.0 | 0.75 |
-| Ultra | 1.5 | 1.25 | 400,000 | 400,000 | On | 1.18 | 1.0 | 1.0 |
+| High | 1.25 | 0.85 | 40,000 | 26,000 | On | 0.92 | 0.85 | 0.60 |
+| Ultra | 1.5 | 1.15 | 120,000 | 90,000 | On | 1.10 | 1.0 | 1.0 |
 
 Changing quality updates render scale, budgets, distances, furniture, rain count, and shader detail without changing authoritative state.
 

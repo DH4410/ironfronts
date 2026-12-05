@@ -5,7 +5,7 @@ const TREE_FALLBACK_COLORS = ['#4f7d2f', '#183f2b', '#704523'];
 const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(max, value));
 
 export async function createMaterialTexture(device: GPUDevice): Promise<GPUTexture> {
-  return createTextureArray(device, 'terrain material array', MATERIAL_NAMES, FALLBACK_COLORS, 512);
+  return createTextureArray(device, 'terrain material array', MATERIAL_NAMES, FALLBACK_COLORS, 1024);
 }
 
 export async function createTreeMaterialTexture(device: GPUDevice): Promise<GPUTexture> {
