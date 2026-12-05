@@ -77,12 +77,10 @@ export const QUALITY_PRESETS: Record<QualityLevel, QualityPreset> = {
   },
   high: {
     label: 'High',
-    blurb: 'High-quality strategic map — 1× render scale, road furniture on, ~40k trees / 26k buildings, full relief shading.',
-    // Was 1.25x: this is the default preset every new install lands on, so it
-    // was paying a 56% pixel-count tax (1.25^2) before a single player ever
-    // opened the settings menu. 1x is already sharp on a non-HiDPI display and
-    // exactly matches CSS pixels; Ultra remains the "spend more GPU" option.
-    renderScale: 1,
+    blurb: 'High-quality strategic map — 1.25× render scale, road furniture on, ~40k trees / 26k buildings, full relief shading.',
+    // Render above CSS resolution to recover terrain and border detail without
+    // forcing full devicePixelRatio on high-density monitors.
+    renderScale: 1.25,
     propDistanceScale: 0.85,
     treeInstanceBudget: 40_000,
     buildingInstanceBudget: 26_000,
@@ -93,12 +91,9 @@ export const QUALITY_PRESETS: Record<QualityLevel, QualityPreset> = {
   },
   ultra: {
     label: 'Ultra',
-    blurb: 'Maximum world detail — 1.35× render scale, finest terrain LOD, dense trees/buildings, every shader pass on.',
-    // Was 1.5x render scale with a 400k/400k prop budget — effectively
-    // unbounded, so a large campaign's full building/tree count went straight
-    // to the GPU with no ceiling at all. Still the "everything on" tier, just
-    // no longer an unbounded one.
-    renderScale: 1.35,
+    blurb: 'Maximum world detail — 1.5× render scale, finest terrain LOD, dense trees/buildings, every shader pass on.',
+    // Keep prop budgets capped even at the maximum backing-store resolution.
+    renderScale: 1.5,
     propDistanceScale: 1.15,
     treeInstanceBudget: 120_000,
     buildingInstanceBudget: 90_000,
